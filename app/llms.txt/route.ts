@@ -1,4 +1,5 @@
 import { SERVICE_PAGES } from "@/lib/services-content";
+import { SERVICE_LOCATION_PAGES } from "@/lib/service-location-content";
 import { GUIDES } from "@/lib/guider-content";
 import { SITE_URL } from "@/lib/seo";
 import { siteContent } from "@/lib/site-content";
@@ -14,6 +15,10 @@ export function GET() {
   const { footer, contact } = siteContent;
   const services = SERVICE_PAGES.map(
     (page) => `- [${page.name}](${SITE_URL}/tjanster/${page.slug}): ${page.metaDescription}`
+  ).join("\n");
+  // Tjänst×ort-sidorna (t.ex. köksrenovering i Luleå) – samma data som sitemapen.
+  const localServices = SERVICE_LOCATION_PAGES.map(
+    (page) => `- [${page.h1}](${SITE_URL}/tjanster/${page.service}/${page.location}): ${page.metaDescription}`
   ).join("\n");
   const guides = GUIDES.map((guide) => `- [${guide.h1}](${SITE_URL}/guider/${guide.slug}): ${guide.shortAnswer}`).join("\n");
 
@@ -39,6 +44,10 @@ export function GET() {
 ## Tjänster
 
 ${services}
+
+## Tjänster i Boden och Luleå
+
+${localServices}
 
 ## Guider: vad påverkar priset?
 

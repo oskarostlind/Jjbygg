@@ -85,9 +85,13 @@ test("SERVICE_GROUPS innehåller varje tjänst exakt en gång", () => {
   assert.deepEqual([...grouped].sort(), [...slugs].sort());
 });
 
-test("tjänst×ort-sidor finns bara för de sex ursprungliga tjänsterna", () => {
+/** Nyare tjänster som fått tjänst×ort-sidor efter Search Console-data (2026-12-04). */
+const LOCAL_VARIANT_SLUGS = [...ORIGINAL_SLUGS, "koksrenovering", "totalrenovering", "fasad-tillaggsisolering"];
+
+test("tjänst×ort-sidor finns bara för de utvalda tjänsterna", () => {
   for (const page of SERVICE_LOCATION_PAGES) {
-    assert.ok(ORIGINAL_SLUGS.includes(page.service), `oväntad tjänst×ort-sida: ${page.service}/${page.location}`);
+    assert.ok(slugs.includes(page.service), `okänd tjänst: ${page.service}`);
+    assert.ok(LOCAL_VARIANT_SLUGS.includes(page.service), `oväntad tjänst×ort-sida: ${page.service}/${page.location}`);
   }
 });
 
