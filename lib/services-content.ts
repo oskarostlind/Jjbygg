@@ -528,8 +528,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     updated: "2026-11-26",
   },
   // De sex första är de ursprungliga tjänsterna. Ordningen på dem får inte ändras:
-  // listor med `links: "services"` (ortsidorna) länkar rad i till SERVICE_PAGES[i],
-  // och bara de sex har tjänst×ort-sidor (lib/service-location-content.ts).
+  // listor med `links: "services"` (ortsidorna) länkar rad i till SERVICE_PAGES[i].
+  // Tjänst×ort-sidor (lib/service-location-content.ts) finns för de sex samt
+  // koksrenovering, totalrenovering och fasad-tillaggsisolering.
   {
     slug: "koksrenovering",
     iconKey: "kok",

@@ -46,3 +46,16 @@ test("Sävast: egen ortsida, tätort i Bodens kommun", () => {
     containedInPlace: { "@type": "City", name: "Boden" },
   });
 });
+
+test("Sävast länkar till totalrenovering, invändig renovering och badrumsrenovering", () => {
+  const savast = LOCATION_PAGES.find((page) => page.slug === "savast");
+  assert.ok(savast);
+  const linked = savast.sections.flatMap((s) => (s.serviceLinks ?? []).map((l) => l.slug));
+  for (const slug of ["totalrenovering", "renovering", "badrumsrenovering"]) {
+    assert.ok(linked.includes(slug), `Sävast saknar länk till ${slug}`);
+  }
+  const text = JSON.stringify(savast).toLowerCase();
+  for (const phrase of ["totalrenovering", "invändig renovering", "badrumsrenovering"]) {
+    assert.ok(text.includes(phrase), `Sävast saknar "${phrase}"`);
+  }
+});

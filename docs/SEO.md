@@ -1,6 +1,6 @@
 # SEO för jjbyggboden.se
 
-Senast uppdaterad: 2026-11-26. Kanonisk adress är `https://www.jjbyggboden.se` (apex redirectar till www – `lib/seo.ts`).
+Senast uppdaterad: 2026-12-04. Kanonisk adress är `https://www.jjbyggboden.se` (apex redirectar till www – `lib/seo.ts`).
 
 ## Sidkarta och målsökord
 
@@ -28,19 +28,25 @@ Alla sidor är statiska (SSG/ISR) och ligger i `app/sitemap.ts`. Innehållet är
 | `/tjanster/snickare` | snickare boden, snickare luleå | snickeriarbeten, hantverkare | `lib/services-content.ts` |
 | `/byggfirma/lulea` | byggföretag luleå | byggfirma luleå, snickare luleå, hantverkare luleå | `lib/locations-content.ts` |
 | `/byggfirma/norrbotten` | byggföretag norrbotten, byggfirma norrbotten | byggfirma älvsbyn / kalix / piteå / jokkmokk | `lib/locations-content.ts` |
-| `/byggfirma/savast` | byggföretag sävast | invändig renovering sävast, totalrenovering sävast, badrumsrenovering sävast | `lib/locations-content.ts` |
+| `/byggfirma/savast` | byggföretag sävast | invändig renovering sävast, totalrenovering sävast, badrumsrenovering sävast (eget avsnitt med länkar till tjänstesidorna) | `lib/locations-content.ts` |
 | `/tjanster/nybyggnation-tillbyggnad/boden` | tillbyggnad boden | bygga garage boden, attefallshus boden | `lib/service-location-content.ts` |
 | `/tjanster/renovering/boden` | renovering boden | köksrenovering boden, renovera hus boden | `lib/service-location-content.ts` |
 | `/tjanster/badrumsrenovering/boden` | badrumsrenovering boden | renovera badrum boden | `lib/service-location-content.ts` |
 | `/tjanster/altan-uteplats/boden` | altanbygge boden, bygga altan boden | uterum boden | `lib/service-location-content.ts` |
 | `/tjanster/takbyte-platarbeten/boden` | takbyte boden | takläggare boden, plåtslagare boden, plåttak boden | `lib/service-location-content.ts` |
 | `/tjanster/totalentreprenad/boden` | totalentreprenad boden | byggentreprenör boden | `lib/service-location-content.ts` |
+| `/tjanster/koksrenovering/boden` | köksrenovering boden | byta köksluckor boden, renovera kök boden | `lib/service-location-content.ts` |
+| `/tjanster/totalrenovering/boden` | totalrenovering boden | invändig renovering boden, renovera hus boden | `lib/service-location-content.ts` |
+| `/tjanster/fasad-tillaggsisolering/boden` | fasadbyte boden | fasadrenovering boden, byta panel boden, tilläggsisolering | `lib/service-location-content.ts` |
 | `/tjanster/nybyggnation-tillbyggnad/lulea` | tillbyggnad luleå | bygga garage luleå, fritidshus luleå skärgård | `lib/service-location-content.ts` |
 | `/tjanster/renovering/lulea` | renovering luleå | köksrenovering luleå, renovera radhus luleå | `lib/service-location-content.ts` |
-| `/tjanster/badrumsrenovering/lulea` | badrumsrenovering luleå | renovera badrum luleå, badrum bostadsrätt luleå | `lib/service-location-content.ts` |
+| `/tjanster/badrumsrenovering/lulea` | badrumsrenovering luleå | renovera badrum luleå, badrum luleå, badrumsdesign luleå, badrum bostadsrätt luleå | `lib/service-location-content.ts` |
 | `/tjanster/altan-uteplats/lulea` | bygga altan luleå | uterum luleå, altan strandskydd | `lib/service-location-content.ts` |
 | `/tjanster/takbyte-platarbeten/lulea` | takbyte luleå | takläggare luleå, plåtslagare luleå, plåttak luleå | `lib/service-location-content.ts` |
 | `/tjanster/totalentreprenad/lulea` | totalentreprenad luleå | byggentreprenör luleå | `lib/service-location-content.ts` |
+| `/tjanster/koksrenovering/lulea` | köksrenovering luleå | byta köksluckor luleå, kök bostadsrätt luleå | `lib/service-location-content.ts` |
+| `/tjanster/totalrenovering/lulea` | totalrenovering luleå | invändig renovering luleå, renovera radhus luleå | `lib/service-location-content.ts` |
+| `/tjanster/fasad-tillaggsisolering/lulea` | fasadbyte luleå | fasadrenovering luleå, byta panel luleå | `lib/service-location-content.ts` |
 | `/guider` | vad kostar renovering/bygge (översikt) | prisguider badrum, tak, altan, tillbyggnad | `lib/guider-content.ts` (`GUIDES`), `app/guider/page.tsx` |
 | `/guider/vad-kostar-badrumsrenovering` | vad kostar en badrumsrenovering | renovera badrum kostnad, badrum pris per kvm | `lib/guider-content.ts` |
 | `/guider/vad-kostar-takbyte` | vad kostar ett takbyte | takbyte kostnad per kvm, byta tak pris | `lib/guider-content.ts` |
@@ -57,12 +63,24 @@ Alla sidor är statiska (SSG/ISR) och ligger i `app/sitemap.ts`. Innehållet är
 Search Console visade visningar på sökningar utan egen sida (köksrenovering, golvläggning, bastu, garage, fönsterbyte, snickare m.fl.), så tio tjänstesidor lades till i `SERVICE_PAGES`. Regler:
 
 - **De sex ursprungliga tjänsterna ligger först i `SERVICE_PAGES`, i oförändrad ordning.** Ortsidornas listor med `links: "services"` länkar rad *i* till `SERVICE_PAGES[i]`. Lägg nya tjänster sist. `tests/services-content.test.ts` vaktar ordningen.
-- **Inga `/boden`- eller `/lulea`-varianter av de tio nya tjänsterna.** Tjänst×ort-sidorna finns bara för de sex ursprungliga; fler blir tunna dubbletter. Nya tjänstesidor har "Boden och Luleå" i title/H1 och länkar till orterna ("Här arbetar vi") i stället.
+- **Ortvarianter bara där Search Console visar efterfrågan.** Utöver de sex ursprungliga har köksrenovering, totalrenovering och fasad Boden- och Luleå-sidor sedan 2026-12-04 (se nedan). Övriga nyare tjänster har inga – fler utan efterfrågan blir tunna dubbletter. De har "Boden och Luleå" i title/H1 och länkar till orterna ("Här arbetar vi") i stället.
 - Ny tjänst = en post i `SERVICE_PAGES` (egen handskriven text, 550–750 ord, 3–4 frågor), en ikon i `ServiceIconKey` (`lib/site-content.ts`) + `components/service-icon.tsx`, och sluggen i en grupp i `SERVICE_GROUPS`. Routen, sitemapen, footern, mobilmenyn, startsidans "Fler tjänster" och `hasOfferCatalog` följer med automatiskt.
 - Länkar mellan tjänstesidor: `related` (sidopanelen "Andra tjänster") och `serviceLinks` på en sektion (raden "Läs mer: …" eller en punktlista med `note`).
 - **Inga priser, prisintervall eller timpriser** (ägarens beslut) – skriv vad som påverkar priset. Enda beloppet är ROT-taket i `ROT_NOTE`. ROT gäller inte nybyggda fristående byggnader (garage, friggebod, attefallshus, fristående bastu) – de sidorna säger det uttryckligen.
 - **Inga kvadratmetergränser för bygglovsbefriade byggnader.** Reglerna ändrades 1 december 2025; sidorna hänvisar till avstämning med Bodens/Luleå kommun. Samma sak för strandskydd, snölast och tjäldjup (inga siffror).
 - Sidhuvudena delar på de fem stockfotona i `public/hero/`. På `/tjanster` får en tjänst egen bild (`serviceCardImage`), annars stockfoto (bara de sex ursprungliga) eller en ikonruta.
+
+### Tjänst×ort för långa sökfraser (2026-12-04)
+
+Search Console (tre månader) visade visningar med dålig position och utan egen sida för bland annat "köksrenovering luleå" (134, pos 29), "totalrenovering boden" (169, pos 35), "invändig renovering boden" (136, pos 36), "totalrenovering luleå" (120, pos 39), "fasadbyte boden/luleå" och "byta köksluckor luleå". Därför:
+
+- Sex nya poster i `SERVICE_LOCATION_PAGES`: `koksrenovering`, `totalrenovering` och `fasad-tillaggsisolering` × `boden`/`lulea`. Egen text per sida (ca 530–680 ord, 3 frågor). Totalrenoveringssidorna täcker "invändig renovering", kökssidorna "byta köksluckor", fasadsidorna "fasadbyte". Rutt, sitemap, `/llms.txt` (avsnittet "Tjänster i Boden och Luleå"), tjänstesidans ortlänkar, `/tjanster`, startsidans Boden-sektion och sidopanelen på `/byggfirma/lulea` följer med automatiskt.
+- **Inga belopp i de nya texterna** – inte heller ROT-taket; de hänvisar till skatteverket.se. Inga kvadratmeter- eller bygglovsregler; hänvisa till Bodens respektive Luleå kommun.
+- `tests/service-location-content.test.ts` vaktar längder, unika titlar, minst 300 ord, att Boden- och Luleå-texterna inte delar stycken, sökfraserna och att de nya sidorna saknar belopp, kvadratmeter och obekräftade påståenden. `tests/services-content.test.ts` listar vilka tjänster som får ortvarianter (`LOCAL_VARIANT_SLUGS`).
+- `/tjanster/badrumsrenovering/lulea` fick avsnittet "Planering och badrumsdesign" ("badrumsdesign luleå" 73 visningar, pos 24).
+- `/byggfirma/savast` fick avsnittet "Totalrenovering, invändig renovering och badrum i Sävast" med länkar till tjänstesidorna. Inga Sävast-undersidor.
+- `/tjanster/snickare` har redan "Snickare i Boden" först i title och H1 och "snickare i Boden" i description ("snickare boden" 110 visningar, pos 56) – ingen ortvariant.
+- `/tjanster/renovering/boden` och `/lulea` nämner fortfarande köksrenovering och totalrenovering. Följ i Search Console vilken sida som visas för "köksrenovering boden/luleå"; konkurrerar de, korta ned köksavsnittet där.
 
 ### Sävast, Om oss och Kontakt (2026-11-26)
 
@@ -88,7 +106,7 @@ Prisfrågor ("vad kostar det att renovera ett badrum", "takbyte kostnad per kvm"
 
 Efter omgörningen 22 oktober konkurrerade `/` och `/byggfirma/boden` om samma sökningar och delade på visningarna ("byggföretag boden" föll från position 8 till 24 i Search Console). Därför:
 
-- Startsidan är sajtens enda sida för "byggföretag/byggfirma i Boden". Sektionen `#boden` (`components/home/boden-section.tsx`, text i `BODEN_SECTION`) har stadsdelar, klimat/byggsäsong, bygglov och länkar till de sex tjänst×Boden-sidorna. Frågorna om Boden ligger i startsidans enda FAQ-lista och enda `FAQPage`-schema.
+- Startsidan är sajtens enda sida för "byggföretag/byggfirma i Boden". Sektionen `#boden` (`components/home/boden-section.tsx`, text i `BODEN_SECTION`) har stadsdelar, klimat/byggsäsong, bygglov och länkar till alla tjänst×Boden-sidor (`serviceLocationPagesIn("boden")`). Frågorna om Boden ligger i startsidans enda FAQ-lista och enda `FAQPage`-schema.
 - `/byggfirma/boden` redirectar permanent (308) till `/` (`next.config.mjs`), finns inte i sitemapen och genereras inte. Lägg inte tillbaka sidan.
 - Boden finns kvar som ort i `LOCATIONS` (tjänst×ort-sidorna och `areaServed`). Länka alltid via `locationHref(slug)` – Boden ger `/#boden`, övriga `/byggfirma/[ort]`.
 - "byggföretag" söks mer än "byggfirma" (396 mot 166 visningar för Boden), så title/H1 leder med "Byggföretag" och har "byggfirma" som andraord.
@@ -106,10 +124,10 @@ Kontrollera också att `faq.a2` (offertfrågan) säger "utan förpliktelser" och
 
 ### Intern länkning
 
-- Startsidan → alla 16 tjänstesidor (`components/services.tsx`: sex kort + raden "Fler tjänster" med övriga), de sex tjänst×Boden-sidorna (Boden-sektionen) och Luleå/Norrbotten/Sävast via `components/service-areas.tsx` ("Vi finns i") och Boden-sektionen.
+- Startsidan → alla 16 tjänstesidor (`components/services.tsx`: sex kort + raden "Fler tjänster" med övriga), alla tjänst×Boden-sidor (Boden-sektionen) och Luleå/Norrbotten/Sävast via `components/service-areas.tsx` ("Vi finns i") och Boden-sektionen.
 - Footern (alla sidor) → alla 16 tjänstesidor (egen rad i fyra spalter) + "Alla tjänster" + "Här arbetar vi" (Boden, Luleå, Norrbotten, Sävast) + Genvägar (bl.a. Om oss och Kontakt) + förtroenderaden.
 - `/om-oss` → Boden, Sävast, Luleå, Norrbotten, alla tjänstesidor (i de fyra grupperna), `/referenser`.
-- `/tjanster` → varje tjänst, grupperade under fyra rubriker (`SERVICE_GROUPS`), och Boden-/Luleå-varianten för de sex som har sådana.
+- `/tjanster` → varje tjänst, grupperade under fyra rubriker (`SERVICE_GROUPS`), och Boden-/Luleå-varianten för de tjänster som har sådana.
 - Tjänstesida → sina tjänst×ort-varianter + `/byggfirma/norrbotten` ("… där du bor"); tjänster utan ortvarianter → Boden (`/#boden`), Luleå och Norrbotten ("Här arbetar vi"). Dessutom `related` och `serviceLinks` till närliggande tjänster – `/tjanster/snickare` länkar till alla övriga.
 - Guide (`/guider/[slug]`) → sin tjänstesida och dess Boden/Luleå-sidor, `/referenser`, `/offert` och de andra guiderna; tjänstesidan → sin guide (rutan "Guide"). Footern → `/guider`.
 - `/referenser` → den mest specifika tjänsten per bild (bastu, golvläggning, grund & betongplatta …).
@@ -152,7 +170,7 @@ De sex första bilderna är bara 1170 px breda (beskurna ur skärmdumpar). De vi
    - **DNS TXT (rekommenderas, domänegendom):** kopiera TXT-posten Google visar. Logga in på Strato → Domäner → jjbyggboden.se → DNS-inställningar → lägg till TXT-post på `@` med värdet `google-site-verification=…`. Vänta några minuter–timmar och klicka Verifiera.
    - **HTML-tagg (URL-prefix-egendom `https://www.jjbyggboden.se`):** kopiera värdet i `content="…"` ur metataggen Google ger. Sätt miljövariabeln `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` i Vercel (Production) till det värdet och deploya om. `app/layout.tsx` skriver då ut `<meta name="google-site-verification">`. Klicka Verifiera.
 3. **Skicka in sitemap:** Search Console → Webbplatskartor → ange `https://www.jjbyggboden.se/sitemap.xml` → Skicka.
-4. Under första veckorna: kontrollera **Sidor** (indexering) att alla 43 adresser i sitemapen indexeras (`/referenser`, de tio tjänstesidorna, `/byggfirma/savast`, `/om-oss` och `/kontakt` från 2026-11-26 är nya; `/byggfirma/boden` är borttagen och ska med tiden visas som "Sida med omdirigering"), och **Förbättringar** (FAQ, Brödsmulor) att strukturerad data godkänns.
+4. Under första veckorna: kontrollera **Sidor** (indexering) att alla adresser i sitemapen indexeras (de sex tjänst×ort-sidorna för köksrenovering, totalrenovering och fasad är nya från 2026-12-04; `/referenser`, de tio tjänstesidorna, `/byggfirma/savast`, `/om-oss` och `/kontakt` från 2026-11-26 är nya; `/byggfirma/boden` är borttagen och ska med tiden visas som "Sida med omdirigering"), och **Förbättringar** (FAQ, Brödsmulor) att strukturerad data godkänns.
 5. Begär indexering manuellt för de nya landningssidorna via URL-granskning om de inte plockats upp inom två veckor.
 
 ## Google Business Profile

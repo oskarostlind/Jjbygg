@@ -7,6 +7,12 @@
  *
  * Texterna är handskrivna per kombination – inte en mall med utbytt ortnamn.
  * Påståenden om företaget läggs in först när Jesper har bekräftat dem.
+ *
+ * De sex ursprungliga tjänsterna har sidor för Boden och Luleå sedan 2026-10-22.
+ * Köksrenovering, totalrenovering och fasad lades till 2026-12-04 efter
+ * Search Console-data (köksrenovering, totalrenovering/invändig renovering och
+ * fasadbyte i Boden och Luleå). Nya kombinationer bara när det finns efterfrågan
+ * och eget lokalt innehåll – se docs/SEO.md. Inga belopp i de nya texterna.
  */
 
 import type { ServiceFaq, ServiceSection } from "@/lib/services-content";
@@ -340,6 +346,182 @@ export const SERVICE_LOCATION_PAGES: ServiceLocationPage[] = [
     ],
     updated: "2026-10-22",
   },
+  {
+    service: "koksrenovering",
+    location: "boden",
+    metaTitle: "Köksrenovering i Boden – byta kök & köksluckor | JJ Bygg",
+    metaDescription:
+      "Renovera kök eller byta köksluckor i Boden? JJ Bygg river, bygger om och monterar köket och samordnar el och rör. ROT på fakturan, gratis hembesök.",
+    h1: "Köksrenovering i Boden",
+    lead:
+      "Ett originalkök från 60-talet i Erikslund, ett slitet kök i en villa på Sanden eller bara nya luckor på stommar som fortfarande håller. Vi renoverar kök i hela Bodens kommun – och hjälper dig att avgöra hur mycket som faktiskt behöver bytas.",
+    sections: [
+      {
+        heading: "Köken i Bodens äldre villor",
+        paragraphs: [
+          "En stor del av villorna i Boden byggdes under efterkrigstiden, när staden växte som garnisonsstad. I Erikslund, Hedenbacken, Prästholmen och Sanden är köken ofta små, avskilda från vardagsrummet och byggda efter den tidens mått. Många har renoverats en gång på 80- eller 90-talet, och det är den renoveringen som nu börjar ta slut – luckor som har svällt vid diskbänken, bänkskivor med skarvar som släppt och vitvaror som inte passar i de gamla nischerna.",
+          "Det vanligaste önskemålet är ett större och ljusare kök. Ofta betyder det att väggen mot vardagsrummet ska bort eller öppnas upp. Innan något rivs kontrollerar vi om väggen bär, och vad som går i den – el, ventilation och ibland rör. En bärande vägg kan ersättas med en balk, men det kräver en konstruktionslösning och kan behöva anmälas till kommunen.",
+        ],
+      },
+      {
+        heading: "Byta köksluckor eller hela köket?",
+        paragraphs: [
+          "Är stommarna hela, torra och sitter rakt kan det räcka att byta köksluckor, bänkskiva, handtag och stänkskydd. Det ger ett nytt kök på kort tid och med betydligt mindre rivning. Det som avgör är måtten. Äldre platsbyggda kök och kök från mindre tillverkare har inte alltid samma mått som dagens standardluckor, och då passar varken luckor eller gångjärn utan anpassning. Vi mäter stommarna vid hembesöket och säger rakt ut om det lönar sig att byta luckor eller om hela köket bör göras om.",
+          "Ska köket bytas helt monterar vi det oavsett var du har köpt det. Skicka gärna ritningen till oss innan du beställer, så kontrollerar vi den mot rummet. I äldre hus i Boden är golv och väggar sällan helt raka, och det är bättre att upptäcka det på papperet än när skåpen ska hängas.",
+        ],
+      },
+      {
+        heading: "El, ventilation och ett kök för vintern",
+        paragraphs: [
+          "Ett modernt kök drar mer ström än det gamla – induktionshäll, ugn i arbetshöjd, diskmaskin och ibland en extra kyl. I hus från 50- till 70-talen behöver elen därför ofta ses över, och det gör en behörig elektriker som vi samordnar. Rörmokaren kommer när väggarna står öppna, så att vatten och avlopp hamnar rätt innan ytskikten läggs.",
+          "Köksfläkten ska fungera ihop med husets ventilation. I ett hus där fönstren är stängda från oktober till april märks det snabbt om den inte gör det. Köksrenovering är samtidigt ett bra vinterprojekt i Boden: allt arbete sker inomhus, och köket kan stå klart när utesäsongen börjar. Tänk på att leveranstider för kök och bänkskivor till Norrbotten kan vara längre än man räknar med, så beställ i god tid.",
+        ],
+      },
+      {
+        heading: "Offert och ROT",
+        paragraphs: [
+          "Priset styrs av hur mycket som ändras bakom ytan, vilket kök och vilken bänkskiva du väljer och hur underlaget ser ut när det gamla är rivet. Vi lämnar offert efter kostnadsfritt hembesök i Boden, med arbete och material redovisade var för sig. Som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan – avdraget gäller arbetet, inte själva köket och vitvarorna. Kontrollera aktuella villkor på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Kan ni byta bara köksluckorna i Boden?",
+        answer:
+          "Ja, om stommarna är i gott skick och måtten passar de luckor du vill ha. Vi mäter vid hembesöket och säger om det fungerar eller om det blir bättre att byta hela köket.",
+      },
+      {
+        question: "Behövs bygglov för att renovera köket?",
+        answer:
+          "Normalt inte för en invändig köksrenovering. Ska en bärande vägg tas bort eller ventilation och avlopp ändras väsentligt kan en anmälan krävas. Fråga Bodens kommun om vad som gäller för ditt hus – vi hjälper dig med underlaget.",
+      },
+      {
+        question: "Hur länge är vi utan kök?",
+        answer:
+          "Det beror på hur mycket som görs om och på leveranstiden för kök och bänkskiva. Du får en tidplan där det framgår vilka veckor köket inte går att använda.",
+      },
+    ],
+    updated: "2026-12-04",
+  },
+  {
+    service: "totalrenovering",
+    location: "boden",
+    metaTitle: "Totalrenovering i Boden – invändig renovering | JJ Bygg",
+    metaDescription:
+      "Totalrenovering eller invändig renovering av hus i Boden? JJ Bygg planerar ordningen, river, bygger upp och samordnar el och rör. Kostnadsfritt hembesök.",
+    h1: "Totalrenovering i Boden",
+    lead:
+      "Ett hus i Boden som har bytt ägare, ett föräldrahem som ska tas över eller en villa där allt verkar behöva göras på en gång. Vi gör totalrenoveringar och större invändiga renoveringar i hela Bodens kommun – planerat i den ordning som gör att inget behöver rivas upp igen.",
+    sections: [
+      {
+        heading: "Invändig renovering eller totalrenovering?",
+        paragraphs: [
+          "Gränsen är inte skarp. En invändig renovering kan vara nya ytskikt, golv och innerdörrar i hela huset, eller ett plan i taget. När kök, badrum, el och rör också ska göras om – och kanske planlösningen – börjar arbetena påverka varandra, och då är det en totalrenovering. Skillnaden är viktig för planeringen: golvet i hallen kan inte läggas förrän köket är rivet och elen omdragen.",
+          "I Boden är det vanligt att en totalrenovering startar när ett hus från 50-, 60- eller 70-talet har bytt ägare. I Erikslund, Hedenbacken, Prästholmen och Sanden står många hus med originalplanlösning, flera lager tapet och golv och installationer från olika decennier. Det är i grunden välbyggda hus, men de har nått åldern då det mesta behöver ses över samtidigt.",
+        ],
+      },
+      {
+        heading: "Ordningen i en invändig renovering",
+        paragraphs: [
+          "Vi går från det som inte syns till det som syns: rivning, ändringar i stommen, el och rör, isolering och skivor, våtrum, målning, golv och till sist kök, lister och dörrar. Efter rivningen stannar vi upp och går igenom huset tillsammans med dig. Det är först då man ser hur stommen mår, om det finns fukt i syllar eller bjälklag och hur gamla installationerna faktiskt är. Det som dyker upp bakom ytan stämmer vi av skriftligt innan vi går vidare.",
+          "I äldre hus kan det finnas material som måste hanteras på särskilt sätt vid rivning. Är det osäkert vad en skiva eller matta innehåller tas prov innan den rivs. Rör och el från byggåret byts ofta samtidigt som kök och badrum, och det gör behöriga installatörer som vi samordnar – du har en kontakt genom hela bygget.",
+        ],
+      },
+      {
+        heading: "Varmare hus och vinter som byggsäsong",
+        paragraphs: [
+          "Uppvärmningen väger tungt i Bodens inlandsklimat. När väggar och vindsbjälklag ändå är öppna är det rätt tillfälle att tilläggsisolera och täta, men det måste göras så att fukt inte stängs in. Ett tätare hus behöver också fungerande ventilation, så den ser vi över i samma veva.",
+          "Vintern är ingen nackdel för en invändig renovering. Så länge huset är tätt och uppvärmt arbetar vi inne året runt, och utvändiga delar som fönster och fasad läggs till barmarksperioden. En totalrenovering som startar på hösten kan ofta vara klar till sommaren.",
+        ],
+      },
+      {
+        heading: "Fritidshus som ska bli åretruntbostad",
+        paragraphs: [
+          "I byarna runt Boden – längs Luleälven, i Harads, Gunnarsbyn och Vittjärv – finns många stugor som ägarna vill kunna bo i året runt. Då handlar det om isolering, ledningar som klarar kylan och ofta vatten och avlopp. Ändringar av ett enskilt avlopp kan kräva tillstånd från kommunen. Fråga Bodens kommun tidigt om vad som gäller för fastigheten.",
+        ],
+      },
+      {
+        heading: "Bygglov, offert och ROT",
+        paragraphs: [
+          "Invändiga renoveringar kräver normalt inget bygglov, men att ta bort en bärande vägg eller väsentligt ändra ventilation, vatten och avlopp kan kräva en anmälan. Bodens kommun svarar på vad som gäller för ditt hus, och vi hjälper till med underlaget. Vi lämnar offert efter kostnadsfritt hembesök, gärna uppdelad i etapper. Som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan; äger ni huset tillsammans kan var och en använda sitt avdrag. Kontrollera aktuella villkor på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Gör ni invändig renovering av ett plan i taget?",
+        answer:
+          "Ja. Att ta ett plan i taget gör det ofta möjligt att bo kvar. Vi planerar etapperna så att det som blir klart först inte behöver rivas upp när nästa del görs.",
+      },
+      {
+        question: "Kan vi bo kvar under en totalrenovering i Boden?",
+        answer:
+          "Under de tyngsta veckorna – rivning, och när kök och badrum är ur bruk samtidigt – är det oftast bättre att bo någon annanstans. Vi gör en tidplan tillsammans så att du vet vad som händer när.",
+      },
+      {
+        question: "Vad ska man börja med i ett äldre hus?",
+        answer:
+          "Det som skyddar huset: tak, fasad, dränering och fönster, sedan el, rör och badrum. Ytskikt och kök kommer sist. Vid hembesöket hjälper vi dig att prioritera utifrån husets skick.",
+      },
+    ],
+    updated: "2026-12-04",
+  },
+  {
+    service: "fasad-tillaggsisolering",
+    location: "boden",
+    metaTitle: "Fasadbyte i Boden – ny panel & tilläggsisolering | JJ Bygg",
+    metaDescription:
+      "Fasadbyte eller fasadrenovering i Boden? JJ Bygg byter panel, lagar rötskador och tilläggsisolerar för inlandets kyla. ROT på fakturan, gratis hembesök.",
+    h1: "Fasadbyte och fasadrenovering i Boden",
+    lead:
+      "Panelen på många villor i Boden har stått emot inlandets vintrar i femtio år eller mer. Vi byter fasad, lagar det som har tagit skada bakom den och tilläggsisolerar när väggen ändå är öppen – i hela Bodens kommun.",
+    sections: [
+      {
+        heading: "Fasaderna på Bodens villor",
+        paragraphs: [
+          "De flesta villor i Boden har träfasad, och i områden som Erikslund, Hedenbacken och Prästholmen sitter ofta panelen från byggåret kvar, ibland med flera lager färg. Andra hus har fått en skivfasad under någon av de senare renoveringarna. Äldre fasadskivor kan innehålla asbest och får bara tas ner av den som har tillstånd för det – det reder vi ut innan något rivs.",
+          "En träfasad som har fått underhåll håller länge. Skadorna kommer där vatten blir stående: nederst mot sockeln, under fönster, vid knutar och där en hängränna har läckt. Är skadorna begränsade räcker det ofta att byta de brädorna och åtgärda orsaken. Är panelen sprucken och färgen flagnar över stora ytor, eller saknas luftspalt bakom, lönar det sig sällan att lappa – då är ett fasadbyte det som håller i längden.",
+        ],
+      },
+      {
+        heading: "Snö mot väggen och sol på sydsidan",
+        paragraphs: [
+          "Inlandsklimatet sliter på ett särskilt sätt. Snö som skottas eller rasar från taket blir liggande mot fasaden långt in på våren, och de nedersta brädorna står fuktiga i veckor under snösmältningen. Därför avslutar vi panelen med ordentligt avstånd till mark och sockelplåt, så att den inte suger upp vatten. Sydsidan får i stället mest sol och torkar ut fortare, vilket gör att färgen spricker och flagnar tidigare där. Ofta är en eller två sidor av huset i sämre skick än resten, och då går det att ta fasadbytet i etapper.",
+        ],
+      },
+      {
+        heading: "Fasadbyte med tilläggsisolering",
+        paragraphs: [
+          "När den gamla panelen är riven ser vi över vindskydd, reglar och syll och byter det som är angripet. Ska väggen tilläggsisoleras läggs isoleringen utanpå den befintliga stommen. Det bryter köldbryggorna i reglarna och håller den gamla väggen varm och torr – och i Bodens klimat märks skillnaden både på uppvärmningen och på draget inomhus. Utanpå kommer vindskydd, luftspalt och ny panel.",
+          "En tjockare vägg påverkar fönster, bleck och takfot. Är fönstren gamla är det klokt att byta dem samtidigt, så att de kan placeras rätt i den nya väggen och ställningen bara behöver resas en gång. Samma sak gäller ett takbyte som ändå planeras.",
+        ],
+      },
+      {
+        heading: "Säsong, bygglov, offert och ROT",
+        paragraphs: [
+          "Fasadarbeten gör vi från senvår till tidig höst. Panelen ska vara torr när den monteras och målas, och färgen kräver plusgrader. Hör av dig under vintern om fasaden ska bytas till sommaren. Att byta fasadmaterial eller kulör, eller göra väggen tjockare, kan kräva bygglov inom detaljplan. Fråga Bodens kommun via e-tjänsten på boden.se – vi stämmer av vad som gäller för ditt hus innan material beställs. Vi lämnar offert efter kostnadsfritt hembesök, och som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan. Kontrollera aktuella villkor på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Behövs bygglov för fasadbyte i Boden?",
+        answer:
+          "Det beror på om husets utseende ändras och vad detaljplanen säger. Byter du till likadan panel och kulör behövs det oftast inte, men fråga Bodens kommun om vad som gäller för ditt hus. Vi hjälper dig att reda ut det.",
+      },
+      {
+        question: "Kan man byta fasad en sida i taget?",
+        answer:
+          "Ja. Ofta är de sidor som får mest sol eller fukt i sämst skick, och då kan resten vänta. Vi går runt huset vid hembesöket och visar vad vi ser.",
+      },
+      {
+        question: "Hur vet jag om panelen behöver bytas?",
+        answer:
+          "Tryck med en skruvmejsel nederst på brädorna, under fönstren och vid knutarna. Går den lätt in är träet rötskadat. Färg som flagnar ända in till träet och brädor som spruckit är andra tecken.",
+      },
+    ],
+    updated: "2026-12-04",
+  },
 
   // ---------------------------------------------------------------- Luleå
   {
@@ -468,6 +650,12 @@ export const SERVICE_LOCATION_PAGES: ServiceLocationPage[] = [
         ],
       },
       {
+        heading: "Planering och badrumsdesign",
+        paragraphs: [
+          "Ett bra badrum börjar med planeringen. Många badrum i Luleås 60- och 70-talshus är små, och det är placeringen av dusch, toalett, handfat och golvbrunn som avgör hur rummet fungerar i vardagen. Vid hembesöket går vi igenom hur badrummet ska användas – av en person eller av en barnfamilj med morgonrusning – och vad som är praktiskt möjligt utifrån var avlopp och ventilation sitter. Att flytta golvbrunnen eller toaletten går ofta, men påverkar både arbete och tid. Har du en egen skiss eller ett förslag från en kakelbutik utgår vi från den. Vi tar också upp det som är lätt att glömma i badrumsdesignen: förvaring, belysning vid spegeln, eluttag, plats för tvättmaskin och duschväggar som går att hålla rena.",
+        ],
+      },
+      {
         heading: "Tätskikt, ventilation och fukt vid kusten",
         paragraphs: [
           "Vi bygger badrum enligt branschreglerna för våtrum, med VVS-installatörer som arbetar enligt Säker Vatten. Gamla golvbrunnar byts, och tätskiktet dokumenteras med bilder och intyg som du kan visa försäkringsbolaget och en framtida köpare. Luleås fuktiga kustklimat gör ventilationen extra viktig: ett badrum med dålig frånluft får kondens som på sikt bryter ner fogar och tätskikt. Vi ser över frånluften i varje badrumsrenovering och föreslår golvvärme, som både ger komfort och torkar golvet snabbare.",
@@ -492,7 +680,7 @@ export const SERVICE_LOCATION_PAGES: ServiceLocationPage[] = [
           "Ja, du får dokumentation över hur badrummet är byggt. Det är värdefullt både för försäkringen och vid försäljning.",
       },
     ],
-    updated: "2026-10-22",
+    updated: "2026-12-04",
   },
   {
     service: "altan-uteplats",
@@ -650,6 +838,174 @@ export const SERVICE_LOCATION_PAGES: ServiceLocationPage[] = [
       },
     ],
     updated: "2026-10-22",
+  },
+  {
+    service: "koksrenovering",
+    location: "lulea",
+    metaTitle: "Köksrenovering i Luleå – nytt kök eller nya luckor | JJ Bygg",
+    metaDescription:
+      "Köksrenovering i Luleå? JJ Bygg byter kök eller köksluckor i villor, radhus och bostadsrätter och samordnar el och rör. ROT på fakturan, gratis hembesök.",
+    h1: "Köksrenovering i Luleå",
+    lead:
+      "Ett 70-talskök på Hertsön, ett trångt radhuskök på Porsön eller ett kök i en äldre villa på Bergnäset. Vi renoverar kök i hela Luleå kommun – från att byta köksluckor till att riva och bygga upp rummet på nytt.",
+    sections: [
+      {
+        heading: "Köken på Hertsön, Björkskatan och Porsön",
+        paragraphs: [
+          "När Luleå växte på 1960- och 70-talen byggdes hela stadsdelar på kort tid, och många villor och radhus fick samma grundplan. Det gäller köken också: ofta ett avlångt kök med fönster mot gatan och en vägg mot vardagsrummet. Eftersom husen liknar varandra vet vi ofta i förväg var rör och ventilation brukar gå, och vilka väggar som brukar vara bärande. Vi kontrollerar ändå alltid på plats innan något rivs.",
+          "Det vanligaste önskemålet är att öppna upp mot vardagsrummet och få plats med en köksö eller ett större matbord. I radhus är ytan mer begränsad, och där handlar det oftare om att använda varje centimeter bättre – högskåp till taket, inbyggda vitvaror och en planlösning som fungerar när flera lagar mat samtidigt.",
+        ],
+      },
+      {
+        heading: "Byta köksluckor i Luleå",
+        paragraphs: [
+          "Alla kök behöver inte rivas. Är stommarna hela och planlösningen fungerar kan det räcka att byta köksluckor, bänkskiva, stänkskydd och handtag – det går fortare, ger mindre damm och passar bra i en bostadsrätt där man vill störa grannarna så lite som möjligt. Kök från de senaste decennierna har ofta standardmått, och då går det i regel bra. Äldre platsbyggda kök kräver mer anpassning. Vi mäter stommarna och gångjärnen vid hembesöket och säger om det lönar sig.",
+        ],
+      },
+      {
+        heading: "Bostadsrätt, radhus och äldre hus",
+        paragraphs: [
+          "Luleå har många radhus och lägenheter som ägs via bostadsrättsförening. Styrelsen behöver ofta godkänna en köksrenovering, särskilt om väggar flyttas eller avlopp och ventilation berörs. Föreningen kan också ha regler för vilken typ av köksfläkt som får anslutas till husets ventilation. Hör med föreningen innan du begär offert, så anpassar vi upplägget efter deras krav.",
+          "På Bergnäset, i Gammelstad och i de äldre delarna av staden står villor från 1920- till 50-talen. Där är golv och väggar sällan raka, och ett kök med stenskiva och höga skåp ställer krav på ett stabilt underlag. Vi kontrollerar bjälklaget och riktar upp innan skåpen monteras, så att luckor och lådor går som de ska.",
+        ],
+      },
+      {
+        heading: "El, rör, tidplan och ROT",
+        paragraphs: [
+          "Vi gör snickeriet och monteringen själva och samordnar behöriga installatörer för el och rör. Ett modernt kök drar mer ström än ett från 70-talet, så elen behöver ofta ses över. Bänkskivor i sten måttas först när stommarna står på plats, och leveranstiden räknar vi in i tidplanen från början. Vi lämnar offert efter kostnadsfritt hembesök i Luleå. Som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan – i bostadsrätt för arbete inne i lägenheten. Avdraget gäller arbetet, inte köket och vitvarorna. Kontrollera villkoren på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Kan ni byta köksluckor utan att byta hela köket?",
+        answer:
+          "Ja, om stommarna är hela och måtten passar. Vi mäter vid hembesöket och säger om nya luckor och bänkskiva räcker eller om det blir bättre att byta köket.",
+      },
+      {
+        question: "Får jag renovera köket i min bostadsrätt i Luleå?",
+        answer:
+          "I regel ja, men styrelsen behöver ofta godkänna det först, särskilt om väggar, avlopp eller ventilation berörs. Kontakta föreningen innan du begär offert.",
+      },
+      {
+        question: "Monterar ni kök som jag har köpt själv?",
+        answer:
+          "Ja, oavsett var köket är köpt. Skicka gärna ritningen innan du beställer, så kontrollerar vi den mot rummet.",
+      },
+    ],
+    updated: "2026-12-04",
+  },
+  {
+    service: "totalrenovering",
+    location: "lulea",
+    metaTitle: "Totalrenovering i Luleå – renovera hela huset | JJ Bygg",
+    metaDescription:
+      "Totalrenovering eller invändig renovering i Luleå? JJ Bygg renoverar villor och radhus från grunden och samordnar el och rör. ROT på fakturan.",
+    h1: "Totalrenovering i Luleå",
+    lead:
+      "En 70-talsvilla på Björkskatan som inte är rörd sedan byggåret, ett radhus på Hertsön eller ett äldre trähus på Bergnäset. Vi totalrenoverar hus och gör större invändiga renoveringar i hela Luleå kommun – med en kontakt och en tidplan för hela projektet.",
+    sections: [
+      {
+        heading: "Totalrenovering av 60- och 70-talshus",
+        paragraphs: [
+          "Hertsön, Björkskatan, Porsön och delar av Notviken har tusentals villor och radhus från tiden då Luleå växte med stålverket och universitetet. Många av dem har nu nått den ålder då kök, badrum, el, rör och fönster behöver bytas ungefär samtidigt. Gör man det i ett sammanhang blir det både billigare och lugnare än att ta en sak i taget under tio år, eftersom väggar och golv bara behöver öppnas en gång.",
+          "Husen i ett område är ofta byggda på samma sätt, så vi kan ge en ganska träffsäker bild av vad som väntar redan vid hembesöket. Efter rivningen går vi ändå igenom huset tillsammans med dig – det är först då man ser hur stommen mår och hur gamla installationerna faktiskt är. Det som dyker upp stämmer vi av skriftligt innan vi går vidare.",
+        ],
+      },
+      {
+        heading: "Invändig renovering – ett plan eller hela huset",
+        paragraphs: [
+          "Alla behöver inte göra allt. En invändig renovering kan vara nya ytskikt, golv, innerdörrar och lister i hela huset, ett nytt kök med öppen planlösning eller ett plan i taget medan familjen bor på det andra. Vi går från det som inte syns till det som syns: rivning, stomme, el och rör, isolering, våtrum, målning, golv och sist kök och snickerier. Byts ordningen får något rivas upp igen.",
+          "I radhus och lägenheter som ägs via bostadsrättsförening behöver styrelsen oftast godkänna större ingrepp, och stammar och ventilation är föreningens. Hör med föreningen först, så lägger vi upp renoveringen efter deras regler.",
+        ],
+      },
+      {
+        heading: "Äldre hus på Bergnäset och i Gammelstad",
+        paragraphs: [
+          "Villorna från 1920- till 50-talen har ofta torpargrund, träfasad och flera lager av tidigare renoveringar. En totalrenovering av ett sådant hus handlar lika mycket om att förstå huset som att bygga nytt: var fukten samlas under golvet, vad som bär och hur man tilläggsisolerar utan att stänga in fukt i konstruktionen. I äldre hus kan det också finnas material som måste hanteras särskilt vid rivning – då tas prov först. Nära kyrkstaden i Gammelstad kan ändringar av fasad och fönster kräva bygglov; fråga Luleå kommun om vad som gäller för ditt hus.",
+        ],
+      },
+      {
+        heading: "Etapper, offert och ROT",
+        paragraphs: [
+          "Allt på en gång går fortast och ger minst dubbelarbete, men en totalrenovering kan också delas upp i etapper om de läggs i rätt följd. Invändigt arbetar vi året runt; fönster och fasad läggs till barmarksperioden. Att ta bort en bärande vägg eller väsentligt ändra ventilation och avlopp kan kräva en anmälan till Luleå kommun, och vi hjälper till med underlaget. Vi lämnar offert efter kostnadsfritt hembesök. Som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan, och äger ni huset tillsammans kan var och en använda sitt avdrag. Kontrollera villkoren på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Vad är skillnaden mellan invändig renovering och totalrenovering?",
+        answer:
+          "En invändig renovering gäller ytskikt, golv, väggar och ibland kök i delar av huset. Vid en totalrenovering görs det mesta om samtidigt, ofta även el, rör, badrum och planlösning. Vi hjälper dig att avgöra vad ditt hus behöver.",
+      },
+      {
+        question: "Hur lång tid tar en totalrenovering av en villa i Luleå?",
+        answer:
+          "Räkna i månader snarare än veckor. Det beror på hur mycket som görs bakom ytskikten och på leveranstider för kök, fönster och badrumsinredning. Du får en tidplan med etapper tillsammans med offerten.",
+      },
+      {
+        question: "Kan ni renovera ett radhus i en bostadsrättsförening?",
+        answer:
+          "Ja, när styrelsen har godkänt arbetet. ROT-avdraget gäller då arbete inne i bostaden, och stammar och ventilation är normalt föreningens ansvar.",
+      },
+    ],
+    updated: "2026-12-04",
+  },
+  {
+    service: "fasad-tillaggsisolering",
+    location: "lulea",
+    metaTitle: "Fasadbyte i Luleå – fasadrenovering vid kusten | JJ Bygg",
+    metaDescription:
+      "Fasadbyte i Luleå? JJ Bygg byter träpanel, lagar rötskador och tilläggsisolerar fasader för kustens vind och slagregn. ROT på fakturan, gratis hembesök.",
+    h1: "Fasadbyte och fasadrenovering i Luleå",
+    lead:
+      "Vind och slagregn från Bottenviken sliter hårdare på en fasad i Luleå än i inlandet. Vi byter fasad på villor, radhus och fritidshus i hela Luleå kommun – med panel, luftspalt och detaljer som torkar ut mellan regnen.",
+    sections: [
+      {
+        heading: "Kustklimatet och fasaden",
+        paragraphs: [
+          "Luleå ligger vid havet, och höst och vår bjuder på fuktig luft och regn som kommer från sidan. Det är framför allt slagregnet som avgör hur länge en träfasad håller. Vatten som trycks in i skarvar, vid fönster och bakom foder måste kunna torka ut igen, och därför är luftspalten bakom panelen och ett tätt vindskydd viktigare här än nästan något annat. Saknas luftspalt, vilket är vanligt på äldre hus, blir panelen fuktig inifrån och ruttnar snabbare.",
+          "Den sida av huset som vetter mot de vanligaste vindarna är ofta i sämst skick. Det gör det möjligt att ta ett fasadbyte i etapper och börja där behovet är störst. Vi går runt huset vid hembesöket och visar vad vi ser.",
+        ],
+      },
+      {
+        heading: "Fasadbyte på Hertsön, Björkskatan och Porsön",
+        paragraphs: [
+          "På 60- och 70-talshusen sitter ofta originalpanelen kvar, ibland med en skivfasad på delar av huset. Äldre fasadskivor kan innehålla asbest och får bara tas ner av den som har tillstånd – det reder vi ut innan något rivs. När den gamla fasaden är borta ser vi över vindskydd, reglar och syll och byter det som är angripet.",
+          "I radhus delar grannarna ofta fasadlinje, och då behöver arbetet samordnas så att anslutningarna mot grannens vägg blir täta och utseendet håller ihop. Ägs radhusen via bostadsrättsförening är fasaden normalt föreningens ansvar, och då är det föreningen som beställer arbetet.",
+        ],
+      },
+      {
+        heading: "Tilläggsisolering när väggen ändå är öppen",
+        paragraphs: [
+          "Ett fasadbyte är det bästa tillfället att göra huset varmare. Isoleringen läggs utanpå den befintliga stommen, vilket bryter köldbryggorna och håller den gamla väggen torr. Utanpå kommer vindskydd, luftspalt och ny panel. Väggen blir tjockare, så fönsterbleck, smygar och takfot måste anpassas – är fönstren gamla lönar det sig att byta dem samtidigt, så att ställningen bara behöver resas en gång.",
+        ],
+      },
+      {
+        heading: "Gammelstad, bygglov, säsong och ROT",
+        paragraphs: [
+          "Att byta fasadmaterial eller kulör, eller göra väggen tjockare, kan kräva bygglov inom detaljplan. I Gammelstad, nära världsarvet, och i andra områden med kulturvärden ställer kommunen högre krav på utformningen. Fråga Luleå kommun via e-tjänsten på lulea.se – vi stämmer av vad som gäller för ditt hus innan material beställs. Fasadarbeten gör vi från senvår till tidig höst, eftersom panelen ska vara torr och färgen kräver plusgrader. Vi lämnar offert efter kostnadsfritt hembesök i Luleå, och som privatperson får du ROT-avdrag på arbetskostnaden direkt på fakturan. Kontrollera villkoren på skatteverket.se.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Behövs bygglov för fasadbyte i Luleå?",
+        answer:
+          "Det beror på om husets utseende ändras och vad detaljplanen säger, och i Gammelstad och andra kulturmiljöer är kraven högre. Fråga Luleå kommun om vad som gäller för ditt hus – vi hjälper dig att reda ut det.",
+      },
+      {
+        question: "Vilken panel håller bäst nära havet?",
+        answer:
+          "Rätt monterad träpanel med luftspalt, målade ändträn och avstånd till sockeln håller länge även vid kusten. Vi går igenom panelval och färg vid hembesöket.",
+      },
+      {
+        question: "Kan ni byta fasad på ett radhus?",
+        answer:
+          "Ja. I radhus med gemensam fasadlinje behöver grannar eller föreningen vara med på beslutet, och arbetet planeras så att anslutningarna blir täta.",
+      },
+    ],
+    updated: "2026-12-04",
   },
 ];
 

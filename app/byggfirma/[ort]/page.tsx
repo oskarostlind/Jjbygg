@@ -76,6 +76,8 @@ export default function LocationPage({ params }: Props) {
     .flatMap((section) => section.serviceLinks ?? [])
     .map((link) => SERVICE_PAGES.find((s) => s.slug === link.slug))
     .filter((service): service is (typeof SERVICE_PAGES)[number] => Boolean(service))
+    // Samma tjänst kan nämnas i flera avsnitt – visa den en gång i sidopanelen.
+    .filter((service, i, all) => all.findIndex((s) => s.slug === service.slug) === i)
     .map((service) => ({ href: `/tjanster/${service.slug}`, label: service.name, iconKey: service.iconKey }));
   const otherLocations = LOCATIONS.filter((p) => p.slug !== page.slug).map((p) => ({
     href: locationHref(p.slug),

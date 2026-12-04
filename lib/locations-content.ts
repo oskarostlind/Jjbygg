@@ -350,10 +350,16 @@ export const LOCATION_PAGES: LocationPage[] = [
         ],
       },
       {
-        heading: "Invändig renovering och totalrenovering",
+        heading: "Totalrenovering, invändig renovering och badrum i Sävast",
         paragraphs: [
-          "Invändiga jobb går att göra året runt, och vintern är en bra tid för badrum, kök och ytskikt. Vid en totalrenovering börjar vi med att gå igenom huset tillsammans: vad som ska rivas, vad som behöver bytas i el och VVS, och i vilken ordning arbetet ska göras. Då vet du i förväg vilka rum som går att använda under bygget och när det är bättre att bo någon annanstans.",
-          "Rörmokare och elektriker samordnar vi, så att du inte behöver hålla i flera hantverkare själv. Under arbetet får du löpande besked om hur det går och om något oväntat dyker upp när golv och väggar öppnas.",
+          "Invändiga jobb går att göra året runt, och vintern är en bra tid för badrum, kök och ytskikt. Vid en totalrenovering i Sävast börjar vi med att gå igenom huset tillsammans: vad som ska rivas, vad som behöver bytas i el och VVS, och i vilken ordning arbetet ska göras. Då vet du i förväg vilka rum som går att använda under bygget och när det är bättre att bo någon annanstans. En invändig renovering kan också göras ett plan eller ett par rum i taget, så att du bor kvar medan vi arbetar.",
+          "Badrumsrenovering är ett av de vanligaste jobben, både i de äldre husen och i villor där det första badrummet har tjänat ut. Vi river ner till underlaget, kontrollerar fukt efter rivning och bygger upp golv och väggar med nytt tätskikt innan kakel och porslin kommer på plats. Har huset bara ett badrum hjälper vi till att planera en tillfällig lösning under de veckor det är ur bruk.",
+          "Rörmokare och elektriker samordnar vi, så att du inte behöver hålla i flera hantverkare själv. Under arbetet får du löpande besked om hur det går och om något oväntat dyker upp när golv och väggar öppnas. Läs mer om hur arbetet går till:",
+        ],
+        serviceLinks: [
+          { slug: "totalrenovering", note: "totalrenovering i Sävast – hela huset eller ett plan i taget" },
+          { slug: "renovering", note: "invändig renovering i Sävast – ytskikt, golv, väggar och planlösning" },
+          { slug: "badrumsrenovering", note: "badrumsrenovering i Sävast – rivning, tätskikt och kakel" },
         ],
       },
       {
@@ -393,7 +399,7 @@ export const LOCATION_PAGES: LocationPage[] = [
           "Det beror på storlek, placering och vad detaljplanen säger. Bodens kommun svarar på vad som gäller för din tomt, och vi hjälper dig att ta fram underlag till bygglovsansökan eller anmälan.",
       },
     ],
-    updated: "2026-11-26",
+    updated: "2026-12-04",
   },
 ];
 
