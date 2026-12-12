@@ -36,4 +36,6 @@ Frågor där sajten borde nämnas. Agenten ställer dem varje vecka och noterar 
 
 ## Kontroller före merge
 Kommandon som måste gå igenom innan agenten får merga något:
-`npm run lint && npm test && npx tsc --noEmit (inte npm run build – den kör prisma db push)`
+`npm run lint && npm test && npx tsc --noEmit`
+
+Inte `npm run build` – den kör `prisma db push`.
