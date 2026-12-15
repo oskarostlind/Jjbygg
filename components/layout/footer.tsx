@@ -153,6 +153,11 @@ export async function Footer() {
                   Integritetspolicy
                 </Link>
               </li>
+              <li>
+                <a href="https://avyracards.se/u/jjbygg" className={footerLink}>
+                  Digitalt visitkort
+                </a>
+              </li>
             </ul>
 
           </nav>
