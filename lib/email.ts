@@ -13,30 +13,9 @@ const FROM_EMAIL =
 const ADMIN_EMAIL = CONTACT_EMAIL;
 
 import { SITE_URL } from "@/lib/seo";
+import { buildBekraftelseHtml, buildNotifieringHtml, oneLine, type OffertEmailData } from "@/lib/email-html";
 
-export type OffertEmailData = {
-  namn: string;
-  epost: string;
-  telefon?: string;
-  typ: string;
-  beskrivning: string;
-  budget?: string;
-  rot: boolean;
-  postnummer?: string;
-  onskatStartdatum?: string;
-  kundtyp?: string;
-  bildUrler: string[];
-  /** Varifrån besökaren kom (referrer/UTM) – bara i notifieringen till Jesper. */
-  kalla?: string;
-};
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+export type { OffertEmailData };
 
 export async function sendOffertBekraftelseToCustomer(
   data: OffertEmailData
@@ -46,12 +25,7 @@ export async function sendOffertBekraftelseToCustomer(
       from: FROM_EMAIL,
       to: data.epost,
       subject: "Vi har tagit emot din förfrågan – JJ Bygg & Entreprenad AB",
-      html: `
-        <p>Hej ${data.namn},</p>
-        <p>Tack för din förfrågan. Vi har mottagit din information och återkommer till dig så snart vi kan.</p>
-        <p>Med vänliga hälsningar,<br/>JJ Bygg & Entreprenad AB</p>
-        <p><a href="${SITE_URL}">Besök vår webbplats</a></p>
-      `,
+      html: buildBekraftelseHtml(data, SITE_URL),
     });
     if (error) return { ok: false, error: error.message };
     return { ok: true };
@@ -64,33 +38,13 @@ export async function sendOffertBekraftelseToCustomer(
 export async function sendOffertNotifieringToJesper(
   data: OffertEmailData
 ): Promise<{ ok: boolean; error?: string }> {
-  const bildLista =
-    data.bildUrler.length > 0
-      ? data.bildUrler.map((url) => `<li><a href="${url}">Bild</a></li>`).join("")
-      : "<li>Inga bilder bifogade</li>";
-
   try {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
       replyTo: data.epost,
-      subject: `Ny offertförfrågan från ${data.namn} – ${data.typ}`,
-      html: `
-        <h2>Ny offertförfrågan</h2>
-        <p><strong>Namn:</strong> ${data.namn}</p>
-        <p><strong>E-post:</strong> ${data.epost}</p>
-        <p><strong>Telefon:</strong> ${data.telefon ?? "–"}</p>
-        <p><strong>Typ av jobb:</strong> ${data.typ}</p>
-        <p><strong>Kundtyp:</strong> ${data.kundtyp ?? "–"}</p>
-        <p><strong>Beskrivning:</strong><br/>${data.beskrivning}</p>
-        <p><strong>Budget:</strong> ${data.budget ?? "–"}</p>
-        <p><strong>ROT-avdrag:</strong> ${data.rot ? "Ja" : "Nej"}</p>
-        <p><strong>Postnummer:</strong> ${data.postnummer ?? "–"}</p>
-        <p><strong>Önskat startdatum:</strong> ${data.onskatStartdatum ?? "–"}</p>
-        <p><strong>Bilder:</strong></p>
-        <ul>${bildLista}</ul>
-        <p style="color:#666;font-size:12px"><strong>Källa:</strong> ${escapeHtml(data.kalla ?? "okänd")}</p>
-      `,
+      subject: `Ny offertförfrågan från ${oneLine(data.namn)} – ${oneLine(data.typ)}`,
+      html: buildNotifieringHtml(data, SITE_URL),
     });
     if (error) return { ok: false, error: error.message };
     return { ok: true };
