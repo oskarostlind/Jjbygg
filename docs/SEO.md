@@ -124,7 +124,7 @@ Kontrollera också att `faq.a2` (offertfrågan) säger "utan förpliktelser" och
 
 ### Intern länkning
 
-- Startsidan → alla 16 tjänstesidor (`components/services.tsx`: sex kort + raden "Fler tjänster" med övriga), alla tjänst×Boden-sidor (Boden-sektionen) och Luleå/Norrbotten/Sävast via `components/service-areas.tsx` ("Vi finns i") och Boden-sektionen.
+- Startsidan → alla 16 tjänstesidor (`components/services.tsx`: sex kort + raden "Fler tjänster" med övriga), alla tjänst×Boden- och tjänst×Luleå-sidor (Boden-sektionen, Luleå sedan 2026-12-21) och Luleå/Norrbotten/Sävast via `components/service-areas.tsx` ("Vi finns i") och Boden-sektionen.
 - Footern (alla sidor) → alla 16 tjänstesidor (egen rad i fyra spalter) + "Alla tjänster" + "Här arbetar vi" (Boden, Luleå, Norrbotten, Sävast) + Genvägar (bl.a. Om oss och Kontakt) + förtroenderaden.
 - `/om-oss` → Boden, Sävast, Luleå, Norrbotten, alla tjänstesidor (i de fyra grupperna), `/referenser`.
 - `/tjanster` → varje tjänst, grupperade under fyra rubriker (`SERVICE_GROUPS`), och Boden-/Luleå-varianten för de tjänster som har sådana.

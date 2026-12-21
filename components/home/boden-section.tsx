@@ -10,6 +10,37 @@ import { ServiceIcon } from "@/components/service-icon";
 /** En ikon per ämne i BODEN_SECTION.topics (samma ordning). */
 const TOPIC_ICONS = [MapPin, CalendarRange, FileCheck2];
 
+/** Länkar till alla tjänst×ort-sidor på en ort, med tjänstens ikon. */
+function LocalServiceLinks({ location }: { location: "boden" | "lulea" }) {
+  const services = serviceLocationPagesIn(location).map((page) => ({
+    href: `/tjanster/${page.service}/${page.location}`,
+    label: page.h1,
+    iconKey: SERVICE_PAGES.find((service) => service.slug === page.service)?.iconKey,
+  }));
+
+  return (
+    <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li key={service.href} className="border-t border-line">
+          <Link
+            href={service.href}
+            className="group flex items-center gap-3 py-3.5 font-medium text-graphite transition-colors hover:text-brand-strong"
+          >
+            {service.iconKey ? (
+              <ServiceIcon iconKey={service.iconKey} size="sm" className="h-9 w-9 bg-sand-deep [&>svg]:h-4 [&>svg]:w-4" />
+            ) : null}
+            <span className="flex-1">{service.label}</span>
+            <ArrowRight
+              className="h-4 w-4 shrink-0 text-concrete transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong"
+              aria-hidden
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * "Byggföretag i Boden" – startsidans ortsavsnitt (#boden). Ersätter den
  * tidigare sidan /byggfirma/boden, som nu redirectar hit: startsidan är sajtens
@@ -19,12 +50,6 @@ const TOPIC_ICONS = [MapPin, CalendarRange, FileCheck2];
  */
 export function BodenSection() {
   const { company, contact, footer } = siteContent;
-  const services = serviceLocationPagesIn("boden").map((page) => ({
-    href: `/tjanster/${page.service}/${page.location}`,
-    label: page.h1,
-    iconKey: SERVICE_PAGES.find((service) => service.slug === page.service)?.iconKey,
-  }));
-
   const facts = [
     { term: "Organisationsnummer", value: footer.orgNumber },
     { term: "Bolaget registrerat", value: company.foundingYear },
@@ -81,25 +106,9 @@ export function BodenSection() {
 
         <div className="mt-14 rounded-lg bg-sand p-6 md:mt-20 md:p-10">
           <h3 className="font-display text-xl font-bold leading-tight text-graphite">Det här gör vi i Boden</h3>
-          <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <li key={service.href} className="border-t border-line">
-                <Link
-                  href={service.href}
-                  className="group flex items-center gap-3 py-3.5 font-medium text-graphite transition-colors hover:text-brand-strong"
-                >
-                  {service.iconKey ? (
-                    <ServiceIcon iconKey={service.iconKey} size="sm" className="h-9 w-9 bg-sand-deep [&>svg]:h-4 [&>svg]:w-4" />
-                  ) : null}
-                  <span className="flex-1">{service.label}</span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-concrete transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LocalServiceLinks location="boden" />
+          <h3 className="mt-10 font-display text-xl font-bold leading-tight text-graphite">Det här gör vi i Luleå</h3>
+          <LocalServiceLinks location="lulea" />
           <p className="mt-6 max-w-prose text-[0.9375rem] leading-relaxed text-ink-muted">
             Bor du i Luleå eller längre bort? Läs om hur vi arbetar som{" "}
             <Link href={locationHref("lulea")} className="link">
