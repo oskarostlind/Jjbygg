@@ -72,7 +72,7 @@ test("samma tjänst i Boden och Luleå har olika text (inte bara utbytt ortnamn)
     const other = getServiceLocationPage(page.service, "lulea");
     if (!other) continue;
     const norm = (p: Page) => new Set(p.sections.flatMap((s) => s.paragraphs).map((t) => t.replace(/Boden|Luleå/g, "")));
-    const shared = [...norm(page)].filter((t) => norm(other).has(t));
+    const shared = Array.from(norm(page)).filter((t) => norm(other).has(t));
     assert.equal(shared.length, 0, `${page.service}: samma stycke på Boden- och Luleå-sidan`);
   }
 });
