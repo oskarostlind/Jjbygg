@@ -7,6 +7,7 @@ Regler och mål för SEO/GEO-agenten på den här sajten. Oskar äger filen. Age
 - **Domän:** www.jjbyggboden.se
 - **Vad den är och för vem:** Byggföretag i Boden och Luleå: renovering, tillbyggnad, tak, badrum, altan, grund.
 - **Språk och marknad:** Svenska, Boden/Luleå/Norrbotten
+- **Produktionsbranch (PR:er går hit):** main
 
 ## Mål
 - **Vad ett bra besök leder till (`goal`):** Skickar offertförfrågan
@@ -18,7 +19,7 @@ Regler och mål för SEO/GEO-agenten på den här sajten. Oskar äger filen. Age
 
 ## Agenten får
 - Föreslå titlar, beskrivningar, H1, schema, interna länkar och llms.txt.
-- Lågrisk-teknik enligt playbooken (PR öppnas, Oskar/kunden mergar).
+- Genomföra och merga ändringarna själv enligt playbooken, även innehåll (Oskars beslut 2026-12-12).
 
 ## Agenten får inte
 - Ändra priser, design, funktioner eller juridiska texter.
@@ -26,7 +27,7 @@ Regler och mål för SEO/GEO-agenten på den här sajten. Oskar äger filen. Age
 
 ## Tonläge och fakta
 - **Ton:** Rak, lokal och trygg.
-- **Fakta som alltid ska stämma:** Kundsajt – agenten öppnar PR men mergar aldrig. Kontaktuppgifter, öppettider och tjänster ska alltid stämma med sajten.
+- **Fakta som alltid ska stämma:** Kontaktuppgifter, öppettider och tjänster ska alltid stämma med sajten.
 
 ## Testfrågor för AI-sök
 Frågor där sajten borde nämnas. Agenten ställer dem varje vecka och noterar om den gör det.
